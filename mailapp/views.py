@@ -36,3 +36,10 @@ def send_email(request):
             })
 
     return render(request, 'compose.html')
+
+    from django.contrib.auth.decorators import login_required
+
+@login_required
+def sent_emails(request):
+    emails = request.user.sent.all().order_by('-timestamp')
+    return render(request, 'sent.html', {'emails': emails})
