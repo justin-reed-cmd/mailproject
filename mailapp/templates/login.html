@@ -2,22 +2,33 @@
 <html>
 <head>
     <title>Login</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            padding-top: 20vh;
+        }
+    </style>
 </head>
-<body>
-
-<h2>Login</h2>
-
-<form method="POST">
-    {% csrf_token %}
-    
-    <label>Username:</label><br>
-    <input type="text" name="username"><br><br>
-
-    <label>Password:</label><br>
-    <input type="password" name="password"><br><br>
-
-    <button type="submit">Login</button>
-</form>
-
-</body>
+    <body>
+        <div class="container mt-3">
+            <h2>Login</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3 mt-3">
+                <label for="username">Username</label>
+                <input type="text" class="form-control" id="username" placeholder="Enter email" name="username">
+                </div>
+                <div class="mb-3">
+                <label for="password">Password:</label>
+                <input type="password" class="form-control" id="password" placeholder="Enter password" name="password">
+                </div>
+                <div class=""></div>
+                <p>Don't have an account?&nbsp;<a href="/register/">Register</a></p>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </body>
 </html>

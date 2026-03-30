@@ -89,6 +89,9 @@ header {
 }
 .B-icon {
     background-color: tomato;
+    outline: none;
+    border: none;
+    margin-top: -9px;
 }
 /* ==================================== */
 

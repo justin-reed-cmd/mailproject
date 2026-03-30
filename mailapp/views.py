@@ -52,7 +52,8 @@ def email_detail(request, email_id):
 
     # Security check (only sender or receiver can open)
     if request.user != email.receiver and request.user != email.sender:
-        return redirect('inbox')
+        # return redirect('inbox')
+        return redirect('sent')
 
     # Mark as read (only if receiver opens it)
     if request.user == email.receiver and not email.is_read:
