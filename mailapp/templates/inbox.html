@@ -36,6 +36,10 @@
                 <i class="top-icons bi bi-grid-3x3-gap text-light me-3"></i>
                 <p class="top-icons B-icon">B</p>
             </div>
+            <form action="{% url 'logout' %}" method="POST" style="margin-top:10px;">
+            {% csrf_token %}
+            <button class="btn btn-outline-danger w-100">Logout</button>
+</form>
         </div>
     </header>
 

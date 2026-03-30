@@ -60,3 +60,27 @@ def email_detail(request, email_id):
         email.save()
 
     return render(request, 'email_detail.html', {'email': email})
+
+from django.contrib.auth.models import User
+from django.shortcuts import render, redirect
+
+def register(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+        confirm = request.POST.get('confirm')
+
+        # Check password match
+        if password != confirm:
+            return render(request, 'register.html', {'error': 'Passwords do not match'})
+
+        # Check if user exists
+        if User.objects.filter(username=username).exists():
+            return render(request, 'register.html', {'error': 'Username already exists'})
+
+        # Create user
+        User.objects.create_user(username=username, password=password)
+
+        return redirect('login')
+
+    return render(request, 'register.html')
