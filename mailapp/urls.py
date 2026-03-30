@@ -3,4 +3,5 @@ from . import views
 
 urlpatterns = [
     path('inbox/', views.inbox, name='inbox'),
+    path('compose/', views.send_email, name='compose'),
 ]

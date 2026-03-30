@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compose Email</title>
+</head>
+<body>
+
+<h2>Compose Email</h2>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>To (username):</label><br>
+    <input type="text" name="to" required><br><br>
+
+    <label>Subject:</label><br>
+    <input type="text" name="subject"><br><br>
+
+    <label>Message:</label><br>
+    <textarea name="body" rows="6"></textarea><br><br>
+
+    <button type="submit">Send</button>
+</form>
+
+</body>
+</html>
