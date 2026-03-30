@@ -2,35 +2,120 @@
 <html>
 <head>
     <title>Inbox</title>
+
+    {% load static %}
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'css/inbox.css' %}">
 </head>
 <body>
 
-<h2>Inbox</h2>
+    <header>
+        <div class="topbar d-flex">
+            <div class="logo-menu-wrap d-flex">
+                <p class="top-icons menu-icon">
+                    ☰
+                </p>
+                <div class="logo-wrap">
+                    <a href="#">
+                        <img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_dark_1x_r5.png" alt="Logo">
+                    </a>
+                </div>
+            </div>
+            <div class="search-help-setting-wrap d-flex">
+                <div class="search-container d-flex">
+                    <i class="top-icons bi bi-search"></i>
+                    <input type="text" placeholder="Search mail" class="search-input">
+                    <i class="top-icons bi bi-sliders"></i>
+                </div>
+                <div class="icon-box">
+                    <i class="top-icons bi bi-question-circle"></i>
+                    <i class="top-icons bi bi-gear"></i>
+                </div>
+            </div>
+            <div class="google-apps-account-wrap d-flex">
+                <i class="top-icons bi bi-grid-3x3-gap text-light me-3"></i>
+                <p class="top-icons B-icon">B</p>
+            </div>
+        </div>
+    </header>
 
-<table border="1" width="100%">
-    <tr>
-        <th>From</th>
-        <th>Subject</th>
-        <th>Time</th>
-    </tr>
-
-    {% for email in emails %}
-    <tr>
-        <td>{{ email.sender.username }}</td>
-        <td>
-            <a href="/email/{{ email.id }}/">
-                {{ email.subject }}
+    <main class="d-flex">
+        <div class="sidebar-wrap">
+            <a href="/compose/">
+                <div class="compose-wrap">
+                    <i class="bi bi-pencil"></i>
+                    Compose
+                </div>
             </a>
-        </td>
-        <td>{{ email.timestamp }}</td>
-    </tr>
-    {% empty %}
-    <tr>
-        <td colspan="3">No emails</td>
-    </tr>
-    {% endfor %}
-</table>
-<a href="/compose/">Compose</a> |
-<a href="/sent/">Sent</a>
+            <div class="sidebar-btns-wrap">
+                <ul>
+                    <li class="d-flex sidebar-btns sidebar-inbox-btn"><i class="bi bi-inbox"></i>Inbox</li>
+                    <!-- <li class="d-flex sidebar-btns"><i class="bi bi-star"></i>Starred</li> -->
+                    <!-- <li class="d-flex sidebar-btns"><i class="bi bi-clock"></i>Snoozed</li> -->
+                    <li class="d-flex"><a class="sidebar-btns" href="/sent/"><i class="bi bi-send"></i>Sent</a></li>
+                    <!-- <li class="d-flex sidebar-btns"><i class="bi bi-file-earmark"></i>Drafts</li> -->
+                    <!-- <li class="d-flex sidebar-btns"><i class="bi bi-info-circle"></i>Spam</li> -->
+                    <!-- <li class="d-flex sidebar-btns"><i class="bi bi-bag"></i>Purchase</li> -->
+                </ul>
+            </div>           
+        </div>
+
+        <div class="content-wrap">
+            <div class="content">
+                <div class="content-top">
+                    <div class="top-btns-wrap d-flex">
+                        <i class="bi bi-square content-top-icons"></i>
+                        <i class="bi bi-arrow-clockwise content-top-icons"></i>
+                        <i class="bi bi-three-dots-vertical content-top-icons"></i>
+                    </div>
+                    <div class="pagination d-flex">
+                        <p>1-42 of 42</p>
+                        <i class="bi bi-chevron-left content-top-icons"></i>
+                        <i class="bi bi-chevron-right content-top-icons"></i>
+                    </div>
+                </div>
+                <div class="content-main-wrap">
+                    <div class="content-main-top d-flex">
+                        <div class="content-main-top-bar content-main-top-primary"><i class="bi bi-inbox"></i>Primary</div>
+                        <div class="content-main-top-bar"><i class="bi bi-pencil"></i>Promotions</div>
+                        <div class="content-main-top-bar"><i class="bi bi-people"></i>Social</div>
+                        <div class="content-main-top-bar"><i class="bi bi-info-circle"></i>Updates</div>
+                    </div>
+                    <div class="content-table-wrap">
+                        <table class="content-main">
+                            {% for email in emails %}
+                            <tr>
+                                <td class="content-item-select">
+                                    <input type="checkbox">
+                                </td>
+                                <td class="content-item-favourit">
+                                    <i class="bi bi-star"></i>
+                                </td>
+                                <td class="content-item-name-subject">
+                                    <a href="/email/{{ email.id }}/">
+                                        <p>
+                                            {{ email.sender.username }}
+                                        </p>
+                                    </a>
+                                    <a href="/email/{{ email.id }}/">
+                                        <p>
+                                            {{ email.subject }}
+                                        </p>
+                                    </a>
+                                </td>
+                                <td class="content-item-date">{{ email.timestamp }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3">No emails</td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    </div>
+                </div>
+                <div class="content-bottom"></div>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
