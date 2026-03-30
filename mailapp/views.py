@@ -43,3 +43,20 @@ def send_email(request):
 def sent_emails(request):
     emails = request.user.sent.all().order_by('-timestamp')
     return render(request, 'sent.html', {'emails': emails})
+
+from django.shortcuts import get_object_or_404
+
+@login_required
+def email_detail(request, email_id):
+    email = get_object_or_404(Email, id=email_id)
+
+    # Security check (only sender or receiver can open)
+    if request.user != email.receiver and request.user != email.sender:
+        return redirect('inbox')
+
+    # Mark as read (only if receiver opens it)
+    if request.user == email.receiver and not email.is_read:
+        email.is_read = True
+        email.save()
+
+    return render(request, 'email_detail.html', {'email': email})

@@ -22,7 +22,11 @@
     {% for email in emails %}
     <tr>
         <td>{{ email.receiver.username }}</td>
-        <td>{{ email.subject }}</td>
+        <td>
+            <a href="/email/{{ email.id }}/">
+                {{ email.subject }}
+            </a>
+        </td>
         <td>{{ email.timestamp }}</td>
     </tr>
     {% empty %}
