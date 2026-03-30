@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inbox</title>
+</head>
+<body>
+
+<h2>Inbox</h2>
+
+<table border="1" width="100%">
+    <tr>
+        <th>From</th>
+        <th>Subject</th>
+        <th>Time</th>
+    </tr>
+
+    {% for email in emails %}
+    <tr>
+        <td>{{ email.sender.username }}</td>
+        <td>{{ email.subject }}</td>
+        <td>{{ email.timestamp }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No emails</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
