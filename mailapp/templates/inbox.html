@@ -3,12 +3,13 @@
 <head>
     <title>Inbox</title>
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     {% load static %}
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
-        <link rel="stylesheet" href="{% static 'css/inbox.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/inbox.css' %}">
 </head>
 <body>
-
     <header>
         <div class="topbar d-flex">
             <div class="logo-menu-wrap d-flex">
@@ -36,7 +37,7 @@
                 <i class="top-icons bi bi-grid-3x3-gap text-light me-3"></i>
                 <form action="{% url 'logout' %}" method="POST" style="margin-top:10px;">
                     {% csrf_token %}
-                    <button class="top-icons B-icon">B</button>
+                    <button class="top-icons B-icon">{{ request.user.username }}</button>
                 </form>
             </div>
         </div>
@@ -44,15 +45,40 @@
 
     <main class="d-flex">
         <div class="sidebar-wrap">
-            <a href="/compose/">
-                <div class="compose-wrap">
-                    <i class="bi bi-pencil"></i>
-                    Compose
+            <button class="compose-wrap" data-bs-toggle="modal" data-bs-target="#composeModal" style="border: none;">
+                Compose
+            </button>
+            <div class="modal fade" id="composeModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">New Message</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <form method="POST" action="{% url 'compose' %}">
+                            {% csrf_token %}
+
+                            <div class="modal-body">
+                            <input class="form-control mb-2" type="text" name="to" placeholder="To" required>
+
+                            <input class="form-control mb-2" type="text" name="subject" placeholder="Subject">
+
+                            <textarea class="form-control" name="body" rows="5" placeholder="Message"></textarea>
+                            </div>
+
+                            <div class="modal-footer">
+                            <button class="btn btn-primary" >Send</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-            </a>
+            </div>
+
             <div class="sidebar-btns-wrap">
                 <ul>
-                    <li class="d-flex sidebar-btns sidebar-inbox-btn"><i class="bi bi-inbox"></i>Inbox</li>
+                    <!-- <li class="d-flex sidebar-btns sidebar-inbox-btn"><i class="bi bi-inbox"></i>Inbox</li> -->
+                    <li class="d-flex"><a class="sidebar-btns" href="/inbox/"><i class="bi bi-inbox"></i>Inbox</a></li>
                     <!-- <li class="d-flex sidebar-btns"><i class="bi bi-star"></i>Starred</li> -->
                     <!-- <li class="d-flex sidebar-btns"><i class="bi bi-clock"></i>Snoozed</li> -->
                     <li class="d-flex"><a class="sidebar-btns" href="/sent/"><i class="bi bi-send"></i>Sent</a></li>
@@ -79,13 +105,13 @@
                 </div>
                 <div class="content-main-wrap">
                     <div class="content-main-top d-flex">
-                        <div class="content-main-top-bar content-main-top-primary"><i class="bi bi-inbox"></i>Primary</div>
-                        <div class="content-main-top-bar"><i class="bi bi-pencil"></i>Promotions</div>
-                        <div class="content-main-top-bar"><i class="bi bi-people"></i>Social</div>
-                        <div class="content-main-top-bar"><i class="bi bi-info-circle"></i>Updates</div>
+                        <div class="content-main-top-bar" id="content-main-top-primary" onclick="openPage('primary')"><i class="bi bi-inbox"></i>Primary</div>
+                        <div class="content-main-top-bar" id="content-main-top-promotion" onclick="openPage('promotions')"><i class="bi bi-pencil"></i>Promotions</div>
+                        <!-- <div class="content-main-top-bar"><i class="bi bi-people"></i>Social</div>
+                        <div class="content-main-top-bar"><i class="bi bi-info-circle"></i>Updates</div> -->
                     </div>
                     <div class="content-table-wrap">
-                        <table class="content-main">
+                        <table class="content-main" id="primaryPage">
                             {% for email in emails %}
                             <tr>
                                 <td class="content-item-select">
@@ -114,6 +140,26 @@
                             </tr>
                             {% endfor %}
                         </table>
+
+                        <table class="content-main" id="promotionsPage" style="display: none;">
+                            <tr>
+                                <td class="content-item-select">
+                                    <input type="checkbox">
+                                </td>
+                                <td class="content-item-favourit">
+                                    <i class="bi bi-star"></i>
+                                </td>
+                                <td class="content-item-name-subject">
+                                    <p>
+                                        Uber Eats
+                                    </p>
+                                    <p>
+                                        Save 30% on your next ride to dinner - You don't have long to save!
+                                    </p>
+                                </td>
+                                <td class="content-item-date">March 30, 2026, 8:19 p.m.</td>
+                            </tr>
+                        </table>
                     </div>
                 </div>
                 <div class="content-bottom"></div>
@@ -121,4 +167,30 @@
         </div>
     </main>
 </body>
+
+<script>
+    function openPage(pageName) {
+        
+        if(pageName == "primary"){
+            document.getElementById("primaryPage").style.display = ""; 
+            document.getElementById("promotionsPage").style.display = "none";
+
+            document.getElementById("content-main-top-primary").style.color = "#0b57d0";
+            document.getElementById("content-main-top-primary").style.borderBottom = "2px solid #0b57d0"
+
+            document.getElementById("content-main-top-promotion").style.color = "rgb(53, 53, 53)";
+            document.getElementById("content-main-top-promotion").style.borderBottom = "none"
+        }
+        else if(pageName == "promotions"){
+            document.getElementById("promotionsPage").style.display = ""; 
+            document.getElementById("primaryPage").style.display = "none";
+
+            document.getElementById("content-main-top-primary").style.color = "rgb(53, 53, 53)";
+            document.getElementById("content-main-top-primary").style.borderBottom = "none"
+
+            document.getElementById("content-main-top-promotion").style.color = "#0b57d0";
+            document.getElementById("content-main-top-promotion").style.borderBottom = "2px solid #0b57d0"
+        }
+    }
+</script>
 </html>

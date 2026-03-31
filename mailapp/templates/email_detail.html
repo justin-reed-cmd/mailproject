@@ -2,24 +2,128 @@
 <html>
 <head>
     <title>Email Detail</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/inbox.css' %}">
 </head>
 <body>
+    <header>
+        <div class="topbar d-flex">
+            <div class="logo-menu-wrap d-flex">
+                <p class="top-icons menu-icon">
+                    ☰
+                </p>
+                <div class="logo-wrap">
+                    <a href="#">
+                        <img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_dark_1x_r5.png" alt="Logo">
+                    </a>
+                </div>
+            </div>
+            <div class="search-help-setting-wrap d-flex">
+                <div class="search-container d-flex">
+                    <i class="top-icons bi bi-search"></i>
+                    <input type="text" placeholder="Search mail" class="search-input">
+                    <i class="top-icons bi bi-sliders"></i>
+                </div>
+                <div class="icon-box">
+                    <i class="top-icons bi bi-question-circle"></i>
+                    <i class="top-icons bi bi-gear"></i>
+                </div>
+            </div>
+            <div class="google-apps-account-wrap d-flex">
+                <i class="top-icons bi bi-grid-3x3-gap text-light me-3"></i>
+                <form action="{% url 'logout' %}" method="POST" style="margin-top:10px;">
+                    {% csrf_token %}
+                    <button class="top-icons B-icon">{{ request.user.username }}</button>
+                </form>
+            </div>
+        </div>
+    </header>
 
-<h2>Email Detail</h2>
+<main class="d-flex">
+        <div class="sidebar-wrap">
+            <button class="compose-wrap" data-bs-toggle="modal" data-bs-target="#composeModal" style="border: none;">
+                Compose
+            </button>
+            <div class="modal fade" id="composeModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">New Message</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
 
-<a href="/inbox/">Inbox</a> |
-<a href="/sent/">Sent</a>
+                        <form method="POST" action="{% url 'compose' %}">
+                            {% csrf_token %}
 
-<hr>
+                            <div class="modal-body">
+                            <input class="form-control mb-2" type="text" name="to" placeholder="To" required>
 
-<p><strong>From:</strong> {{ email.sender.username }}</p>
-<p><strong>To:</strong> {{ email.receiver.username }}</p>
-<p><strong>Subject:</strong> {{ email.subject }}</p>
-<p><strong>Time:</strong> {{ email.timestamp }}</p>
+                            <input class="form-control mb-2" type="text" name="subject" placeholder="Subject">
 
-<hr>
+                            <textarea class="form-control" name="body" rows="5" placeholder="Message"></textarea>
+                            </div>
 
-<p>{{ email.body }}</p>
+                            <div class="modal-footer">
+                            <button class="btn btn-primary" >Send</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-btns-wrap">
+                <ul>
+                    <!-- <li class="d-flex sidebar-btns sidebar-inbox-btn"><i class="bi bi-inbox"></i>Inbox</li> -->
+                    <li class="d-flex"><a class="sidebar-btns" href="/inbox/"><i class="bi bi-inbox"></i>Inbox</a></li>
+                    <!-- <li class="d-flex sidebar-btns"><i class="bi bi-star"></i>Starred</li> -->
+                    <!-- <li class="d-flex sidebar-btns"><i class="bi bi-clock"></i>Snoozed</li> -->
+                    <li class="d-flex"><a class="sidebar-btns" href="/sent/"><i class="bi bi-send"></i>Sent</a></li>
+                    <!-- <li class="d-flex sidebar-btns"><i class="bi bi-file-earmark"></i>Drafts</li> -->
+                    <!-- <li class="d-flex sidebar-btns"><i class="bi bi-info-circle"></i>Spam</li> -->
+                    <!-- <li class="d-flex sidebar-btns"><i class="bi bi-bag"></i>Purchase</li> -->
+                </ul>
+            </div>           
+        </div>
+
+        <div class="content-wrap">
+            <div class="content">
+                <div class="content-top">
+                    <div class="top-btns-wrap d-flex">
+                        <i class="bi bi-square content-top-icons"></i>
+                        <i class="bi bi-arrow-clockwise content-top-icons"></i>
+                        <i class="bi bi-three-dots-vertical content-top-icons"></i>
+                    </div>
+                    <div class="pagination d-flex">
+                        <p>1-42 of 42</p>
+                        <i class="bi bi-chevron-left content-top-icons"></i>
+                        <i class="bi bi-chevron-right content-top-icons"></i>
+                    </div>
+                </div>
+                <div class="content-main-wrap">
+                    <div class="content-table-wrap">
+
+                        <h2>{{ email.subject }}</h2>
+
+                        <hr>
+
+                        <p><strong>From:</strong> {{ email.sender.username }}</p>
+                        <p><strong>To:</strong> {{ email.receiver.username }}</p>
+                        <p><strong>Time:</strong> {{ email.timestamp }}</p>
+
+                        <hr>
+
+                        <p>{{ email.body }}</p>
+                    </div>
+                </div>
+                <div class="content-bottom"></div>
+            </div>
+        </div>
+    </main>
+
 
 </body>
 </html>

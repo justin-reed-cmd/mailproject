@@ -223,6 +223,7 @@ tr:hover {
 }
 .content-item-name-subject {
     /* width: calc(100% - 60px - 200px); */
+    /* width: 400px; */
     display: flex;
     justify-content: center;
 }
@@ -231,7 +232,7 @@ tr:hover {
     color: gray;
 }
 .content-item-name-subject p {
-    width: 110px;
+    padding: 10px 30px;
 }
 .content-item-date {
     width: 200px;
@@ -254,10 +255,10 @@ tr:hover {
 .content-main-top-bar i {
     margin-right: 10px;
 }
-.content-main-top-primary {
+#content-main-top-primary {
     color: #0b57d0;
     border-bottom: 3px solid #0b57d0;
-}
+ }
 
 /* side-panel style*/
 .side-panel-wrap {
